@@ -1,0 +1,318 @@
+.experience-section {
+    padding: 3.5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.experience-section .section-header {
+    text-align: left;
+    padding-left: 2%;
+}
+
+/* ==================== Timeline ==================== */
+.timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--primary), var(--accent), var(--primary));
+    transform: translateX(-50%);
+    opacity: 0.3;
+}
+
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 0 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.timeline-item--left {
+    left: 0;
+    text-align: right;
+    padding-right: 3.5rem;
+}
+
+.timeline-item--right {
+    left: 50%;
+    text-align: left;
+    padding-left: 3.5rem;
+}
+
+/* Dot on the timeline center */
+.timeline-dot {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15), 0 0 12px rgba(20, 184, 166, 0.3);
+    top: 1.75rem;
+}
+
+.timeline-item--left .timeline-dot {
+    right: -7px;
+}
+
+.timeline-item--right .timeline-dot {
+    left: -7px;
+}
+
+/* Timeline Card */
+.timeline-card {
+    padding: 1.75rem;
+    position: relative;
+}
+
+.timeline-year {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-icon-wrap {
+    font-size: 1.4rem;
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--neu-bg);
+    box-shadow: var(--neu-pressed);
+}
+
+.timeline-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.timeline-subtitle {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+}
+
+.timeline-description {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* ==================== Card wrapper (contains card + popup together) ==================== */
+.timeline-card-wrapper {
+    position: relative;
+}
+
+/* Photo hover functionality */
+.timeline-card--has-photo {
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-card-wrapper:hover .timeline-card--has-photo {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(20, 184, 166, 0.15);
+}
+
+.timeline-photo-hint {
+    position: absolute;
+    bottom: 0.5rem;
+    right: 0.5rem;
+    font-size: 0.7rem;
+    color: var(--accent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: var(--neu-bg);
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    box-shadow: var(--neu-shadow);
+}
+
+.timeline-card-wrapper:hover .timeline-photo-hint {
+    opacity: 1;
+}
+
+/* ==================== Card-level photo popup ==================== */
+/*
+ * The popup lives INSIDE .timeline-card-wrapper, so hovering the popup
+ * does NOT fire onMouseLeave on the card — fixing the flicker bug.
+ */
+.card-photo-popup {
+    position: absolute;
+    top: 0;
+    width: 280px;
+    background: var(--neu-bg, #1a1f2e);
+    border: 1px solid rgba(20, 184, 166, 0.2);
+    border-radius: 16px;
+    padding: 0.75rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(20, 184, 166, 0.1);
+    z-index: 200;
+    animation: popupIn 0.2s ease;
+    backdrop-filter: blur(12px);
+}
+
+/* Left-side cards: popup appears to the RIGHT (opposite side, towards center) */
+.card-photo-popup--left {
+    left: calc(100% + 16px);
+}
+
+/* Right-side cards: popup appears to the LEFT (opposite side, towards center) */
+.card-photo-popup--right {
+    right: calc(100% + 16px);
+}
+
+.card-photo-img {
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-photo-caption {
+    text-align: center;
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid rgba(20, 184, 166, 0.15);
+}
+
+.card-photo-caption span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-primary, #e2e8f0);
+}
+
+/* Animations */
+@keyframes popupIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Type-based accent borders */
+.timeline-card--education {
+    border-left: 3px solid var(--primary);
+}
+
+.timeline-card--hackathon {
+    border-left: 3px solid var(--accent);
+}
+
+.timeline-card--project {
+    border-left: 3px solid var(--primary-light);
+}
+
+.timeline-card--leadership {
+    border-left: 3px solid #8b5cf6;
+}
+
+.timeline-item--left .timeline-card {
+    border-left: none;
+}
+
+.timeline-item--left .timeline-card--education {
+    border-right: 3px solid var(--primary);
+}
+
+.timeline-item--left .timeline-card--hackathon {
+    border-right: 3px solid var(--accent);
+}
+
+.timeline-item--left .timeline-card--project {
+    border-right: 3px solid var(--primary-light);
+}
+
+.timeline-item--left .timeline-card--leadership {
+    border-right: 3px solid #8b5cf6;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 768px) {
+    .experience-section {
+        padding: 4rem 1.25rem;
+    }
+
+    .experience-section .section-header {
+        text-align: center;
+        padding-left: 0;
+    }
+
+    .timeline-line {
+        left: 20px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        text-align: left !important;
+        padding-left: 3.5rem !important;
+        padding-right: 0 !important;
+    }
+
+    .timeline-dot {
+        left: 13px !important;
+        right: auto !important;
+    }
+
+    .timeline-item--left .timeline-card {
+        border-right: none !important;
+    }
+
+    .timeline-item--left .timeline-card--education {
+        border-left: 3px solid var(--primary);
+    }
+
+    .timeline-item--left .timeline-card--hackathon {
+        border-left: 3px solid var(--accent);
+    }
+
+    .timeline-item--left .timeline-card--project {
+        border-left: 3px solid var(--primary-light);
+    }
+
+    .timeline-item--left .timeline-card--leadership {
+        border-left: 3px solid #8b5cf6;
+    }
+
+    .timeline-card {
+        padding: 1.5rem;
+    }
+
+    /* On mobile: show popup below card, centered */
+    .card-photo-popup--left,
+    .card-photo-popup--right {
+        position: static;
+        width: 100%;
+        margin-top: 0.75rem;
+        right: auto;
+        left: auto;
+        animation: popupIn 0.2s ease;
+    }
+
+    .timeline-photo-hint {
+        display: none;
+    }
+}

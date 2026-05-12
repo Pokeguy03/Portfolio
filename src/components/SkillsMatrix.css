@@ -1,0 +1,140 @@
+.skills-section {
+    padding: 3.5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Asymmetric: header right-aligned */
+.skills-section .section-header {
+    text-align: right;
+    padding-right: 2%;
+}
+
+.skills-section .title-underline {
+    margin: 0 0 0 auto;
+}
+
+/* Asymmetric masonry-style grid */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+/* Offset odd rows for asymmetry */
+.skills-grid> :nth-child(odd) {
+    transform: translateY(0);
+}
+
+.skills-grid> :nth-child(even) {
+    transform: translateY(1.5rem);
+}
+
+.skill-card {
+    padding: 1.75rem;
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+}
+
+.skill-icon-wrap {
+    font-size: 2rem;
+    color: var(--primary);
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: var(--neu-bg);
+    box-shadow: var(--neu-pressed);
+    transition: var(--transition);
+}
+
+.skill-card:hover .skill-icon-wrap {
+    color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.2), var(--neu-pressed);
+}
+
+.skill-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.skill-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.35rem;
+}
+
+.skill-description {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.skill-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    overflow: hidden;
+    padding: 1px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 10px;
+    position: relative;
+}
+
+.progress-label {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    color: var(--primary);
+    min-width: 38px;
+    text-align: right;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .skills-section {
+        padding: 4rem 1.25rem;
+    }
+
+    .skills-section .section-header {
+        text-align: center;
+        padding-right: 0;
+    }
+
+    .skills-section .title-underline {
+        margin: 0 auto;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .skills-grid> :nth-child(even) {
+        transform: translateY(0);
+    }
+
+    .skill-icon-wrap {
+        font-size: 1.6rem;
+        width: 44px;
+        height: 44px;
+    }
+
+    .skill-name {
+        font-size: 1rem;
+    }
+}

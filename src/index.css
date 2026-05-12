@@ -1,0 +1,541 @@
+/* Fonts are loaded via <link> in index.html for non-blocking performance */
+
+/* ==================== CSS CUSTOM PROPERTIES ==================== */
+:root {
+  /* Primary — Teal / Emerald */
+  --primary: #14b8a6;
+  --primary-dark: #0d9488;
+  --primary-light: #5eead4;
+  --primary-glow: rgba(20, 184, 166, 0.3);
+
+  /* Accent — Amber / Warm */
+  --accent: #f59e0b;
+  --accent-dark: #d97706;
+  --accent-light: #fbbf24;
+
+  /* Secondary — Slate Blue */
+  --secondary: #64748b;
+  --secondary-dark: #475569;
+
+  /* Neumorphism Base */
+  --neu-bg: #1a1a2e;
+  --neu-shadow-dark: rgba(0, 0, 0, 0.5);
+  --neu-shadow-light: rgba(255, 255, 255, 0.04);
+  --neu-inset-dark: rgba(0, 0, 0, 0.3);
+  --neu-inset-light: rgba(255, 255, 255, 0.03);
+
+  /* Background Layers */
+  --bg-deep: #0f0f1a;
+  --bg-primary: #141425;
+  --bg-secondary: #1a1a2e;
+  --bg-tertiary: #222240;
+
+  /* Glass */
+  --glass-bg: rgba(26, 26, 46, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-border-hover: rgba(255, 255, 255, 0.12);
+  --glass-blur: 20px;
+
+  /* Text Colors */
+  --text-primary: #e8e8ed;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+
+  /* Typography */
+  --font-heading: 'Sora', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6rem;
+
+  /* Effects */
+  --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  --radius-sm: 16px;
+  --radius-md: 24px;
+  --radius-lg: 32px;
+
+  /* Neumorphism Shadows */
+  --neu-raised: 8px 8px 20px var(--neu-shadow-dark), -8px -8px 20px var(--neu-shadow-light);
+  --neu-raised-lg: 12px 12px 30px var(--neu-shadow-dark), -12px -12px 30px var(--neu-shadow-light);
+  --neu-pressed: inset 4px 4px 10px var(--neu-inset-dark), inset -4px -4px 10px var(--neu-inset-light);
+}
+
+/* ==================== GLOBAL RESET ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==================== TYPOGRAPHY ==================== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+h1 {
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+p {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 40%, var(--accent) 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientFlow 8s ease infinite;
+}
+
+@keyframes gradientFlow {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Neumorphic Card */
+.neu-card {
+  background: var(--neu-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--neu-raised);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.neu-card:hover {
+  box-shadow: var(--neu-raised-lg);
+  transform: translateY(-4px);
+  border-color: rgba(20, 184, 166, 0.15);
+}
+
+/* Neumorphic Pressed (inset) */
+.neu-pressed {
+  background: var(--neu-bg);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--neu-pressed);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+/* Buttons */
+.btn {
+  padding: 0.875rem 2rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  box-shadow: 0 4px 20px var(--primary-glow), var(--neu-raised);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(20, 184, 166, 0.45), var(--neu-raised-lg);
+}
+
+.btn-secondary {
+  background: var(--neu-bg);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--neu-raised);
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--neu-raised-lg);
+}
+
+/* Section Headers */
+.section-header {
+  margin-bottom: 2.5rem;
+}
+
+.section-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.title-underline {
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 2px;
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* ==================== SCROLLBAR ==================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+  border-radius: 10px;
+  border: 2px solid var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--primary-light), var(--primary));
+}
+
+/* ==================== SELECTION ==================== */
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+::-moz-selection {
+  background: var(--primary);
+  color: white;
+}
+
+/* ==================== FOCUS VISIBLE — Keyboard Accessibility ==================== */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  :root {
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --glass-blur: 14px;
+    --neu-raised: 6px 6px 14px var(--neu-shadow-dark), -6px -6px 14px var(--neu-shadow-light);
+  }
+
+  body {
+    font-size: 14px;
+  }
+}
+
+/* ==================== LIGHT MODE ==================== */
+[data-theme="light"] {
+  /* Primary stays the same for brand consistency */
+  --primary: #0d9488;
+  --primary-dark: #0f766e;
+  --primary-light: #14b8a6;
+  --primary-glow: rgba(13, 148, 136, 0.2);
+
+  /* Accent — slightly deeper for contrast on white */
+  --accent: #d97706;
+  --accent-dark: #b45309;
+  --accent-light: #f59e0b;
+
+  /* Neumorphism — light mode soft shadows */
+  --neu-bg: #ffffff;
+  --neu-shadow-dark: rgba(0, 0, 0, 0.08);
+  --neu-shadow-light: rgba(255, 255, 255, 0.9);
+  --neu-inset-dark: rgba(0, 0, 0, 0.06);
+  --neu-inset-light: rgba(255, 255, 255, 0.7);
+
+  /* Background Layers */
+  --bg-deep: #f0f2f5;
+  --bg-primary: #f5f7fa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #eef1f5;
+
+  /* Glass */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-border-hover: rgba(0, 0, 0, 0.12);
+
+  /* Text Colors */
+  --text-primary: #1a1a2e;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+
+  /* Neumorphism Shadows — light mode */
+  --neu-raised: 6px 6px 16px rgba(0, 0, 0, 0.06), -6px -6px 16px rgba(255, 255, 255, 0.8);
+  --neu-raised-lg: 10px 10px 24px rgba(0, 0, 0, 0.08), -10px -10px 24px rgba(255, 255, 255, 0.9);
+  --neu-pressed: inset 3px 3px 8px rgba(0, 0, 0, 0.05), inset -3px -3px 8px rgba(255, 255, 255, 0.7);
+}
+
+/* Light mode — card borders need visibility */
+[data-theme="light"] .neu-card {
+  border-color: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .neu-card:hover {
+  border-color: rgba(13, 148, 136, 0.2);
+}
+
+[data-theme="light"] .neu-pressed {
+  border-color: rgba(0, 0, 0, 0.04);
+}
+
+/* Light mode — navbar */
+[data-theme="light"] .navbar--scrolled {
+  background: rgba(245, 247, 250, 0.85);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* Light mode — mobile menu */
+[data-theme="light"] .mobile-menu {
+  background: rgba(245, 247, 250, 0.97);
+}
+
+[data-theme="light"] .mobile-link {
+  border-bottom-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Light mode — hero shapes */
+[data-theme="light"] .hero-shape--ring {
+  border-color: var(--primary);
+  opacity: 0.15;
+}
+
+[data-theme="light"] .hero-shape--dot {
+  opacity: 0.12;
+}
+
+/* Light mode — parallax orbs toned down */
+[data-theme="light"] .parallax-orb--1 {
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.08) 0%, transparent 70%);
+}
+
+[data-theme="light"] .parallax-orb--2 {
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.06) 0%, transparent 70%);
+}
+
+[data-theme="light"] .parallax-orb--3 {
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.05) 0%, transparent 70%);
+}
+
+[data-theme="light"] .parallax-orb--4 {
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.06) 0%, transparent 70%);
+}
+
+/* Light mode — noise overlay hidden */
+[data-theme="light"] .noise-overlay {
+  opacity: 0;
+}
+
+/* Light mode — cursor glow subtler */
+[data-theme="light"] .cursor-glow {
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.04) 0%, transparent 70%);
+}
+
+/* Light mode — scrollbar */
+[data-theme="light"] ::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  border-color: var(--bg-deep);
+}
+
+/* Light mode — selection */
+[data-theme="light"] ::selection {
+  background: var(--primary);
+  color: white;
+}
+
+/* Light mode — form inputs */
+[data-theme="light"] .form-group input,
+[data-theme="light"] .form-group textarea {
+  background: var(--bg-deep);
+  border-color: rgba(0, 0, 0, 0.08);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .form-group input::placeholder,
+[data-theme="light"] .form-group textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* Light mode — btn-secondary border */
+[data-theme="light"] .btn-secondary {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Light mode — project details */
+[data-theme="light"] .project-details {
+  background: rgba(13, 148, 136, 0.04);
+}
+
+/* Light mode — tech chips */
+[data-theme="light"] .tech-chip {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Light mode — GFG profile card */
+[data-theme="light"] .gfg-profile-card {
+  background: rgba(47, 141, 70, 0.04);
+  border-color: rgba(47, 141, 70, 0.1);
+}
+
+/* Light mode — chart container */
+[data-theme="light"] .chart-container {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+/* Light mode — timeline */
+[data-theme="light"] .timeline-line {
+  opacity: 0.2;
+}
+
+/* Light mode — hero glow */
+[data-theme="light"] .hero-glow {
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.1) 0%, transparent 70%);
+}
+
+/* Light mode — hero lines */
+[data-theme="light"] .hero-line {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* Light mode — footer */
+[data-theme="light"] .app-footer {
+  border-top-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Light mode — filter buttons */
+[data-theme="light"] .filter-btn {
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .filter-btn--active {
+  background: rgba(13, 148, 136, 0.08);
+  border-color: rgba(13, 148, 136, 0.25);
+}
+
+/* Light mode — funfact chips */
+[data-theme="light"] .funfact-chip {
+  border-color: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .funfact-chip:hover {
+  border-color: rgba(13, 148, 136, 0.15);
+}

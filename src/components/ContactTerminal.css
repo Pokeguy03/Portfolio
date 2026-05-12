@@ -1,0 +1,211 @@
+.contact-section {
+    padding: 3.5rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.contact-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Asymmetric: center header but offset subtitle to the right */
+.contact-section .section-header {
+    text-align: center;
+}
+
+.contact-section .title-underline {
+    margin: 0 auto;
+}
+
+.contact-subtitle {
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.social-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.75rem 2rem;
+    text-decoration: none;
+    color: var(--text-secondary);
+    min-width: 130px;
+    cursor: pointer;
+}
+
+.social-link:hover {
+    color: var(--text-primary);
+}
+
+.social-icon-wrap {
+    font-size: 2rem;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: var(--neu-bg);
+    box-shadow: var(--neu-pressed);
+    transition: var(--transition);
+}
+
+.social-link:hover .social-icon-wrap {
+    color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.2), var(--neu-pressed);
+}
+
+.social-label {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* ==================== Contact Form ==================== */
+.contact-form {
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    transition: var(--transition);
+    box-shadow: var(--neu-pressed);
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: var(--neu-pressed), 0 0 0 2px rgba(20, 184, 166, 0.15);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+.form-submit-btn {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+}
+
+.form-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.form-success {
+    margin-top: 1rem;
+    text-align: center;
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.form-error {
+    margin-top: 1rem;
+    text-align: center;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Resume section */
+.resume-section {
+    display: flex;
+    justify-content: center;
+}
+
+.resume-btn {
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .contact-section {
+        padding: 4rem 1.25rem;
+    }
+
+    .contact-subtitle {
+        text-align: center;
+        margin: 0 auto 3rem;
+    }
+
+    .social-links {
+        gap: 1rem;
+    }
+
+    .social-link {
+        min-width: 110px;
+        padding: 1.5rem;
+    }
+
+    .social-icon-wrap {
+        font-size: 1.6rem;
+        width: 48px;
+        height: 48px;
+    }
+
+    .contact-form {
+        padding: 1.75rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}

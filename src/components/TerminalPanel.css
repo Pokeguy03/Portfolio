@@ -1,0 +1,161 @@
+.about-section {
+    padding: 3.5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Asymmetric: header left-aligned */
+.about-section .section-header {
+    text-align: left;
+    padding-left: 2%;
+}
+
+/* New layout: bio + stats side by side */
+.about-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.about-bio {
+    padding: 2.5rem;
+}
+
+.about-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1.25rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: var(--neu-bg);
+    box-shadow: var(--neu-pressed);
+    color: var(--primary);
+}
+
+.about-bio h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.about-bio p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.about-bio p:last-child {
+    margin-bottom: 0;
+}
+
+/* Stats Grid */
+.about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.stat-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    text-align: center;
+}
+
+.stat-icon {
+    font-size: 1.4rem;
+    color: var(--primary);
+    margin-bottom: 0.25rem;
+}
+
+.stat-value {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary-light), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+}
+
+/* Fun Facts */
+.about-funfacts {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.funfact-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    background: var(--neu-bg);
+    box-shadow: var(--neu-raised);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.funfact-chip:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--neu-raised-lg);
+    color: var(--text-primary);
+    border-color: rgba(20, 184, 166, 0.15);
+}
+
+.funfact-emoji {
+    font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+    .about-section {
+        padding: 4rem 1.25rem;
+    }
+
+    .about-section .section-header {
+        text-align: center;
+        padding-left: 0;
+    }
+
+    .about-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .about-bio {
+        padding: 2rem;
+    }
+
+    .about-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .about-funfacts {
+        gap: 0.75rem;
+    }
+
+    .funfact-chip {
+        font-size: 0.8rem;
+        padding: 0.5rem 1rem;
+    }
+}

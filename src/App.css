@@ -1,0 +1,141 @@
+.app {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.main-content {
+  position: relative;
+  z-index: 2;
+  contain: layout style;
+}
+
+/* ==================== Scroll Progress Bar ==================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary-light));
+  transform-origin: 0%;
+  z-index: 9999;
+  will-change: transform;
+}
+
+/* ==================== Cursor Glow ==================== */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 9998;
+  will-change: transform;
+  contain: strict;
+  transform: translate3d(-200px, -200px, 0);
+}
+
+/* ==================== Scroll Margin — offset for sticky navbar ==================== */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* ==================== Parallax Background ==================== */
+.parallax-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+/* PERF: Removed filter: blur(100px) — pre-baked the blur into the gradient sizes instead */
+.parallax-orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  contain: strict;
+}
+
+.parallax-orb--1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.08) 0%, rgba(20, 184, 166, 0.02) 40%, transparent 65%);
+  top: 5%;
+  left: -5%;
+}
+
+.parallax-orb--2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.06) 0%, rgba(245, 158, 11, 0.015) 40%, transparent 65%);
+  top: 45%;
+  right: -8%;
+}
+
+.parallax-orb--3 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(94, 234, 212, 0.05) 0%, rgba(94, 234, 212, 0.01) 40%, transparent 65%);
+  bottom: 5%;
+  left: 25%;
+}
+
+.parallax-orb--4 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.06) 0%, rgba(20, 184, 166, 0.015) 40%, transparent 65%);
+  top: 70%;
+  right: 35%;
+}
+
+/* PERF: Noise overlay removed — SVG filter recomposited on every scroll frame */
+
+/* ==================== Footer ==================== */
+.app-footer {
+  position: relative;
+  z-index: 2;
+  padding: 3rem 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  margin-top: 4rem;
+}
+
+.footer-text {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 768px) {
+
+  /* PERF: Remove parallax orbs entirely on mobile — not worth GPU cost */
+  .parallax-bg {
+    display: none;
+  }
+
+  .app-footer {
+    padding: 2rem 1rem;
+    margin-top: 2rem;
+  }
+
+  .footer-text {
+    font-size: 0.8rem;
+  }
+
+  .cursor-glow {
+    display: none;
+  }
+}
